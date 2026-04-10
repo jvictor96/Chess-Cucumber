@@ -24,6 +24,18 @@ def pastor(context):
 		response = requests.post(f"http://localhost:{PORT}/api/v1/player/{context.I}/match/{context.matchId}/move", json=payloads.pop())
 		print(response.json())
 		assert response.json()["winner"] == None
+		assert response.json()["legal"] == True
+	payload = {"movement": "f3f7"}
+	requests.post(f"http://localhost:{PORT}/api/v1/player/{context.I}/match/{context.matchId}/move", json=payload)
+		
+@when('I play a wrong pastor as we play')
+def pastor(context):
+	payloads = [{"movement": "h7h6"},{"movement": "d1f3"}, {"movement": "a7a6"}]
+	while len(payloads) > 0:
+		response = requests.post(f"http://localhost:{PORT}/api/v1/player/{context.I}/match/{context.matchId}/move", json=payloads.pop())
+		print(response.json())
+		assert response.json()["winner"] == None
+		assert response.json()["legal"] == True
 	payload = {"movement": "f3f7"}
 	requests.post(f"http://localhost:{PORT}/api/v1/player/{context.I}/match/{context.matchId}/move", json=payload)
 		
@@ -42,3 +54,7 @@ def get_invalid_board(context):
 @then('I can verify the winner is "{winner}"')
 def get_invalid_board(context, winner):
 	assert context.response.json()["winner"] == winner
+
+@then('I can verify the winner is nobody')
+def get_invalid_board(context):
+	assert context.response.json()["winner"] == None
